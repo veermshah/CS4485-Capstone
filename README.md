@@ -1,5 +1,13 @@
 # FireLens
 
+Building-level wildfire damage assessment from paired pre- and post-disaster satellite imagery using Gemini, displayed on an interactive Mapbox dashboard with a grounded chat assistant.
+
+![FireLens xBD evaluation report output](docs/media/evaluation-report.png)
+
+**Zero-shot Gemini labeled 4,214 xBD buildings at 81.6% accuracy (team of 6, UT Dallas capstone).**
+
+[Live demo](https://firelens-umber.vercel.app) | [Write-up](https://veermickey.com/projects/firelens/)
+
 **Building-level wildfire damage assessment from satellite imagery.** FireLens pairs pre- and post-disaster satellite images of every building footprint, asks a vision-language model (Gemini) to classify the damage, and puts the results on an interactive map. The map has a chat assistant that answers questions about what happened where.
 
 Built as a senior capstone project (CS 4485, UT Dallas) on the Santa Rosa wildfire scenes from the xView2 / xBD dataset.

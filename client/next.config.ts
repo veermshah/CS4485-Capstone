@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Ship the fallback evaluation results with the API route (see lib/server/remote-data.ts).
+  outputFileTracingIncludes: {
+    "/api/evaluation-results": ["./data/evaluation_results.csv"],
+  },
 };
 
 export default nextConfig;

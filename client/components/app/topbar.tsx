@@ -10,17 +10,17 @@ export function Topbar() {
   const { setTheme, theme } = useTheme();
 
   return (
-    <header className="sticky top-0 z-20 border-b bg-background/95 px-6 py-3 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b bg-background/95 px-4 py-3 sm:px-6 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center gap-3">
         <Link href="/" className="mr-1 text-sm font-semibold tracking-tight">
           FireLens
         </Link>
 
-        <Badge variant="secondary" className="h-9 rounded-md px-3 text-sm font-medium">
+        <Badge variant="secondary" className="hidden h-9 rounded-md sm:inline-flex px-3 text-sm font-medium">
           Santa Rosa Wildfire
         </Badge>
 
-        <nav className="ml-2 flex items-center gap-1">
+        <nav className="flex sm:ml-2 items-center gap-1">
           <Button asChild variant="ghost" size="sm">
             <Link href="/">Home</Link>
           </Button>

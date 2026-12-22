@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -10,6 +11,7 @@ type BuildingsPanelProps = {
   selectedBuildingId: string | null;
   onSelectBuilding: (buildingId: string) => void;
   flaggedBuildingIds: string[];
+  unavailable?: boolean;
   className?: string;
 };
 
@@ -32,6 +34,7 @@ export function BuildingsPanel({
   selectedBuildingId,
   onSelectBuilding,
   flaggedBuildingIds,
+  unavailable = false,
   className,
 }: BuildingsPanelProps) {
   const [addressByBuildingId, setAddressByBuildingId] = useState<Record<string, string>>({});
@@ -181,7 +184,17 @@ export function BuildingsPanel({
             </div>
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-              No buildings in current map view.
+              {unavailable ? (
+                <p>
+                  Building data is offline right now. The evaluation results are still on the{" "}
+                  <Link href="/metrics" className="underline underline-offset-4">
+                    Metrics page
+                  </Link>
+                  .
+                </p>
+              ) : (
+                "No buildings in current map view."
+              )}
             </div>
           )}
         </ScrollArea>

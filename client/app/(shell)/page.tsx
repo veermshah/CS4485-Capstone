@@ -59,6 +59,7 @@ export default function DashboardPage() {
     [...ALL_DAMAGE_CLASSES],
   );
   const [flaggedBuildingIds, setFlaggedBuildingIds] = useState<string[]>([]);
+  const [buildingsUnavailable, setBuildingsUnavailable] = useState(false);
 
   useEffect(() => {
     let timeoutId: number | null = null;
@@ -136,7 +137,7 @@ export default function DashboardPage() {
         // One retry helps with transient dev-server/env race conditions.
         await new Promise((resolve) => setTimeout(resolve, 800));
         const second = await getBuildingsGeojson();
-        applyGeojson(second);
+        if (!applyGeojson(second) && !cancelled) setBuildingsUnavailable(true);
       } catch {
         // silent
       }
@@ -240,6 +241,7 @@ export default function DashboardPage() {
                 selectedBuildingId={selectedBuildingId}
                 onSelectBuilding={handleSelectBuildingFromPanel}
                 flaggedBuildingIds={flaggedBuildingIds}
+                unavailable={buildingsUnavailable}
                 className="h-full"
               />
             </ResizablePanel>

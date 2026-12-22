@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 function getResolvedDataBaseUrl(): string {
   const raw =
     process.env.FIRELENS_DATA_BASE_URL || process.env.NEXT_PUBLIC_FIRELENS_DATA_BASE_URL || "";
@@ -127,13 +130,18 @@ let evaluationRowsPromise: Promise<Array<Record<string, string>>> | null = null;
 export function getEvaluationRows(): Promise<Array<Record<string, string>>> {
   if (!evaluationRowsPromise) {
     evaluationRowsPromise = (async () => {
-      const url = buildDataObjectUrl("evaluation_results.csv");
-      const response = await fetch(url, { cache: "force-cache" });
-      if (!response.ok) {
-        throw new Error(`Failed to fetch evaluation_results.csv: HTTP ${response.status}`);
+      try {
+        const url = buildDataObjectUrl("evaluation_results.csv");
+        const response = await fetch(url, { cache: "force-cache" });
+        if (!response.ok) {
+          throw new Error(`Failed to fetch evaluation_results.csv: HTTP ${response.status}`);
+        }
+        return parseCsv(await response.text());
+      } catch (err) {
+        // The bucket can be offline. The results are final, so fall back to the copy that ships with the app.
+        console.warn("Using bundled evaluation results:", err);
+        return parseCsv(await readFile(path.join(process.cwd(), "data", "evaluation_results.csv"), "utf8"));
       }
-      const csvText = await response.text();
-      return parseCsv(csvText);
     })().catch((err) => {
       evaluationRowsPromise = null;
       throw err;
